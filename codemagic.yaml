@@ -12,6 +12,10 @@ workflows:
       - name: Install dependencies
         script: npm install
 
+      - name: Install Capacitor CLI and Android
+        script: |
+          npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/assets@3
+
       - name: Add Android platform
         script: npx cap add android
 
@@ -29,4 +33,4 @@ workflows:
 
     artifacts:
       - android/app/build/outputs/apk/debug/*.apk
-
+      
