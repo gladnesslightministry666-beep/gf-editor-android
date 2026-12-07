@@ -3,7 +3,7 @@ workflows:
   gf_editor_android:
     name: GF EDITOR Android APK
     max_build_duration: 60
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
 
     environment:
       java: 17
@@ -15,7 +15,7 @@ workflows:
       - name: Add Android platform
         script: npx cap add android
 
-      - name: Generate app icon and splash screen
+      - name: Generate app icon
         script: npx capacitor-assets generate --android
 
       - name: Sync Capacitor
@@ -29,3 +29,4 @@ workflows:
 
     artifacts:
       - android/app/build/outputs/apk/debug/*.apk
+
