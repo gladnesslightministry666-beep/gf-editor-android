@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="fire">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Editor | Green Fire Web Solution Academy</title>
+<meta name="description" content="Free online code editor from Green Fire Web Solution Academy. Write HTML, CSS and JavaScript, create and save files, and see your result live on any phone or laptop. Learn. Build. Create. Grow.">
+<meta name="keywords" content="online code editor, learn HTML, CSS, JavaScript, free coding classes, Green Fire Web Academy, web development Nigeria">
+<meta name="author" content="Green Fire Web Solution Academy">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#070d09">
+<link rel="canonical" href="https://YOUR-EDITOR-SITE.netlify.app/">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Green Fire Web Solution Academy">
+<meta property="og:title" content="Code Editor | Green Fire Web Solution Academy">
+<meta property="og:description" content="Write, save and preview HTML, CSS and JavaScript in your browser. Same editor on phone and laptop. Where imagination becomes power.">
+<meta property="og:url" content="https://YOUR-EDITOR-SITE.netlify.app/">
+<meta property="og:image" content="https://YOUR-EDITOR-SITE.netlify.app/assets/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Green Fire Web Solution Academy logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Code Editor | Green Fire Web Solution Academy">
+<meta name="twitter:description" content="Free online code editor for HTML, CSS and JavaScript learners.">
+<meta name="twitter:image" content="https://YOUR-EDITOR-SITE.netlify.app/assets/images/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Green Fire Web Solution Academy","url":"https://greenfirewebsolutions.netlify.app/","logo":"https://YOUR-EDITOR-SITE.netlify.app/assets/images/logo.png","description":"Practical online classes in HTML, CSS, JavaScript, frontend and backend development."}</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<header id="title">
+  <button id="burger" aria-label="Toggle files">☰</button>
+  <img src="assets/images/logo.png" alt="Green Fire logo">
+  <b>Green Fire <i>Web Solution Academy</i></b>
+  <div class="sp"></div>
+  <button class="btn" id="setTop" title="Settings" aria-label="Settings">⚙</button>
+  <button class="btn" id="palBtn" title="Command palette (Ctrl+Shift+P)">⌘ <span class="hide-m">Commands</span></button>
+  <button class="btn" id="save" title="Save (Ctrl+S)">💾<span class="hide-m"> Save</span></button>
+  <button class="btn" id="prevBtn" title="Show or hide preview">👁 <span class="hide-m">Preview</span></button>
+  <button class="btn run" id="run" title="Run (Ctrl+Enter)">▶ Run</button>
+</header>
+<div id="app">
+  <nav id="act" aria-label="Activity bar">
+    <button class="on" data-v="files" title="Explorer" aria-label="Explorer">🗂</button>
+    <button data-v="search" title="Search (Ctrl+Shift+F)" aria-label="Search">🔍</button>
+    <div class="sp"></div>
+    <button id="helpBtn" title="Take the tour" aria-label="Take the tour">❓</button>
+    <button id="setBtn" title="Settings" aria-label="Settings">⚙</button>
+  </nav>
+  <aside id="side" data-v="files">
+    <div class="view" id="v-files">
+      <div class="sh"><span id="pname">Green Fire Project</span><button id="cf" hidden title="Close folder" aria-label="Close folder">✕</button></div>
+      <div class="tools">
+        <button class="tl" id="nf" title="New file">＋ File</button>
+        <button class="tl" id="nd" title="New folder">＋ Folder</button>
+        <button class="tl" id="of" title="Open a folder from your device">📂 Open folder</button>
+        <button class="tl" id="up" title="Upload files" aria-label="Upload files">⬆</button>
+        <button class="tl" id="zp" title="Download project as ZIP" aria-label="Download ZIP">📦</button>
+      </div>
+      <div id="tree"></div>
+      <input type="file" id="fin" multiple hidden>
+      <input type="file" id="fdir" webkitdirectory multiple hidden>
+    </div>
+    <div class="view" id="v-search">
+      <div class="sh"><span>Search</span></div>
+      <div class="sbox"><input id="sq" placeholder="Search in all files" aria-label="Search"><input id="sr" placeholder="Replace with" aria-label="Replace"><button class="btn" id="sra">Replace all</button></div>
+      <div id="sres"></div>
+    </div>
+  </aside>
+  <section id="main">
+    <div class="col cc">
+      <div id="tabs" role="tablist"></div>
+      <div id="crumbs"></div>
+      <div id="qk" aria-label="Quick keys"></div>
+      <div id="ed">
+        <div class="gut" id="gut"></div>
+        <div class="code"><pre id="mk" aria-hidden="true"></pre><pre id="hl" aria-hidden="true"></pre>
+          <textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code editor"></textarea></div>
+        <div id="find" role="search">
+          <div><input id="fq" placeholder="Find" aria-label="Find"><span id="fc"></span><button id="fp" title="Previous">↑</button><button id="fn" title="Next">↓</button><button id="fx" title="Close">✕</button></div>
+          <div><input id="fr" placeholder="Replace" aria-label="Replace"><button id="f1">Replace</button><button id="fa">All</button></div>
+        </div>
+        <div id="ac" role="listbox" aria-label="Suggestions"></div>
+        <div class="overlay" id="welcome"><canvas id="rain"></canvas><div>
+          <img src="assets/images/logo.png" alt="Green Fire Web Solution Academy">
+          <h1 id="wh">Green Fire Code Editor</h1><p>Learn. Build. Create. Grow.</p>
+          <button class="btn" id="w1">New file</button> <button class="btn" id="w2">Open folder</button> <button class="btn" id="w3">Upload files</button> <button class="btn" id="w4">Take the tour</button>
+        </div></div>
+        <div class="overlay" id="imgview"><img alt="Image preview"></div>
+      </div>
+      <div id="panel">
+        <div class="ptabs"><button class="on" data-t="con">Console</button><button data-t="probs">Problems<span class="badge" id="pbadge" hidden>0</span></button><span class="sp"></span><button id="cclr" title="Clear console">Clear</button><button id="cx" title="Close panel" aria-label="Close panel">✕</button></div>
+        <div class="pbody" id="con"></div>
+        <div class="pbody" id="probs" hidden></div>
+        <div id="cin"><span>›</span><input id="ci" placeholder="Type JavaScript here and press Enter" aria-label="Console input" autocomplete="off" autocapitalize="off"></div>
+      </div>
+    </div>
+    <div class="col pc">
+      <div class="bar"><span>Preview</span><span class="sp"></span>
+        <button class="hide-m" data-w="375px" title="Phone size">📱</button><button class="hide-m" data-w="768px" title="Tablet size">📟</button><button class="hide-m on" data-w="100%" title="Full width">🖥</button>
+        <button id="pnew" title="Open in a new tab">↗</button><button id="pcls" title="Close preview" aria-label="Close preview">✕</button></div>
+      <div id="pvwrap"><iframe id="pv" title="Live preview" sandbox="allow-scripts allow-modals allow-forms"></iframe></div>
+    </div>
+  </section>
+</div>
+<footer id="status">
+  <span>🔥 Green Fire</span><span id="loc" class="hide-m">Browser workspace</span>
+  <button id="sprob" title="Problems">✖ 0 &nbsp;⚠ 0</button><button id="scon" title="Console (Ctrl+`)">Console</button>
+  <span class="sp"></span>
+  <button id="asave" title="Click to switch Auto Save on or off"><span id="saved">✓ Auto saved</span></button>
+  <span id="pos" class="hide-m">Ln 1, Col 1</span><span id="lang">Plain</span><span class="hide-m">Spaces: <span id="tabsz">2</span></span><span class="hide-m">UTF-8</span>
+</footer>
+<div id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
+<div id="pal" role="dialog" aria-modal="true"><div class="box"><input id="pi" placeholder="Type a file name, or > for commands" aria-label="Command palette" autocomplete="off"><div id="pl"></div></div></div>
+<div id="tour" role="dialog" aria-label="Welcome tour"></div>
+<div id="toast" role="status"></div>
+<noscript><p style="padding:24px">Green Fire Web Solution Academy Code Editor needs JavaScript. Please turn it on to write HTML, CSS and JavaScript online.</p></noscript>
+
+<!-- core -->
+<script src="js/core/utils.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/templates.js"></script>
+<!-- editor -->
+<script src="js/editor/highlight.js"></script>
+<script src="js/editor/snippets.js"></script>
+<script src="js/editor/format.js"></script>
+<script src="js/editor/editor.js"></script>
+<script src="js/editor/find.js"></script>
+<script src="js/editor/completions.js"></script>
+<script src="js/editor/autocomplete.js"></script>
+<!-- features -->
+<script src="js/features/lint.js"></script>
+<script src="js/features/panel.js"></script>
+<script src="js/features/preview.js"></script>
+<script src="js/features/files.js"></script>
+<script src="js/features/search.js"></script>
+<script src="js/features/zip.js"></script>
+<script src="js/features/settings.js"></script>
+<script src="js/features/palette.js"></script>
+<script src="js/features/tour.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

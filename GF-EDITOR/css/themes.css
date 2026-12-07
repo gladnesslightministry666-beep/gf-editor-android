@@ -1,0 +1,4 @@
+/* Colour themes: change data-theme on <html> */
+:root,html[data-theme=fire]{--bg:#070d09;--side:#0b140e;--panel:#0d1711;--line:#1d3326;--text:#e4efe8;--dim:#7f9a8b;--green:#3ddc3c;--gold:#f5c842;--k:#f5c842;--s:#8be86a;--c:#587566;--n:#ffb86b;--t:#3ddc3c;--a:#7fd1e8;--gut:#4b6a58;--hi:rgba(61,220,60,.12)}
+html[data-theme=light]{--bg:#fbfdfb;--side:#f1f7f2;--panel:#e7f0e9;--line:#cfe0d3;--text:#14231a;--dim:#587566;--green:#168a25;--gold:#a87400;--k:#a35a00;--s:#15803d;--c:#6b8a77;--n:#c2410c;--t:#15803d;--a:#0369a1;--gut:#98b2a2;--hi:rgba(22,138,37,.1);--err:#d62b2b;--warn:#a87400}
+html[data-theme=night]{--bg:#0a0e1a;--side:#0e1424;--panel:#111a2e;--line:#212d4a;--text:#dfe7ff;--dim:#8493bb;--green:#4ade80;--gold:#ffc857;--k:#c792ea;--s:#a5e075;--c:#5c6a96;--n:#f78c6c;--t:#4ade80;--a:#82aaff;--gut:#46537a;--hi:rgba(130,170,255,.12)}

@@ -1,0 +1,12 @@
+/* Base: reset, fonts, shared basics */
+:root{--font:ui-monospace,"Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;--ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fs:14px;--lh:calc(var(--fs)*1.6);--err:#ff6b6b;--warn:#f5c842}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:13px var(--ui)}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+input[type=text],input:not([type]),select{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:6px 8px;min-width:0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:5px}
+.sp{flex:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

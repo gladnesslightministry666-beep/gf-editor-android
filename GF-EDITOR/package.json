@@ -1,0 +1,20 @@
+{
+  "name": "gf-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GF EDITOR Android application",
+  "scripts": {
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open:android": "npx cap open android",
+    "assets:android": "npx capacitor-assets generate --android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.4.3"
+  }
+}

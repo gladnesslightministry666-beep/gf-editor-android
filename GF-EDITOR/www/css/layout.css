@@ -1,0 +1,34 @@
+/* Layout: title bar, activity bar, sidebar, main area, panel, status bar */
+#title{display:flex;align-items:center;gap:8px;height:44px;padding:0 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+#title img{height:30px;width:30px}
+#title b{font-size:13px;white-space:nowrap}#title b i{font-style:normal;color:var(--gold);font-weight:400}
+#burger{display:none;font-size:20px;padding:0 6px}
+#app{flex:1;display:flex;min-height:0;position:relative}
+#act{width:48px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding-top:6px;gap:2px}
+#act button{width:46px;height:44px;font-size:19px;opacity:.6;border-left:2px solid transparent}
+#act button:hover,#act button.on{opacity:1}#act button.on{border-left-color:var(--gold)}
+#side{width:250px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+body.noside #side{display:none}
+.view{display:none;flex:1;flex-direction:column;min-height:0}
+#side[data-v=files] #v-files,#side[data-v=search] #v-search{display:flex}
+.sh{display:flex;align-items:center;padding:10px 8px 6px 12px;color:var(--dim);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.sh span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sh button{padding:2px 6px;font-size:15px;color:var(--dim)}.sh button:hover{color:var(--green)}
+#main{flex:1;display:flex;min-width:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column}.col+.col{border-left:1px solid var(--line)}
+.pc{display:none}#main.prev-open .pc{display:flex}
+#panel{display:none;height:190px;flex-direction:column;border-top:1px solid var(--line);background:var(--side)}
+body.panel #panel{display:flex}
+#status{display:flex;gap:14px;align-items:center;height:24px;padding:0 10px;background:linear-gradient(90deg,color-mix(in srgb,var(--green) 42%,#000),color-mix(in srgb,var(--green) 26%,#000));color:#eafff0;font-size:12px;white-space:nowrap;overflow:hidden;box-sizing:content-box;padding-bottom:env(safe-area-inset-bottom)}
+#status button{color:inherit;font-size:12px;padding:0 2px}#status button:hover{text-decoration:underline}
+@media(max-width:800px){
+ #act{display:none}#burger{display:block}.hide-m{display:none!important}
+ #side{position:fixed;z-index:20;top:calc(44px + env(safe-area-inset-top));bottom:24px;left:0;width:84%;max-width:310px;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 24px #000}
+ body.menu #side{transform:none}body.noside #side{display:flex}
+ #main.prev-open .cc{display:none}
+ #panel{height:42%}
+ #title b i{display:none}
+ #status .hide-m{display:none}
+}
+/* narrow phones: keep every header button on screen, never scroll sideways */
+html{overflow:hidden;max-width:100vw}#title{min-width:0;overflow:hidden}#app,#main,.col{min-width:0}
+@media(max-width:520px){#title{gap:6px;padding:0 6px}#title b{display:none}#title .btn{padding:7px 9px}#title img{height:28px;width:28px}}
